@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batman Workout - Gotham's Training Program</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+        
+        body {
+            background-color: #050505;
+            color: #e0e0e0;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            background-image: radial-gradient(circle at 50% 50%, #111 0%, #000 100%);
+        }
+        
+        /* Animated Bats Container */
+        #bats-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .bat {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background-image: url('file:///C:/Users/joyal/Downloads/bats-clipart-transparent-8.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.4;
+            animation: fly linear infinite;
+            filter: brightness(0.8);
+        }
+        
+        @keyframes fly {
+            0% { transform: translate(-10vw, 10vh) rotate(0deg); }
+            100% { transform: translate(110vw, 90vh) rotate(360deg); }
+        }
+        
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Header */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 40px;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            color: #ffffff;
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+        }
+        
+        .logo h1 {
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            background: linear-gradient(to bottom, #fff 0%, #999 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .bat-symbol {
+            color: #ffffff;
+            -webkit-text-fill-color: #fff;
+            text-shadow: 0 0 15px rgba(255,255,255,0.3);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.9)), 
+                        url('file:///C:/Users/joyal/Downloads/943b6b7f9f8ee0f775642fb41e4a998c.jpg');
+            background-size: cover;
+            background-position: center;
+            border-radius: 20px;
+            padding: 60px 40px;
+            margin-bottom: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #ffffff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .hero p {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+            color: #bbb;
+        }
+        
+        /* Workout Steps */
+        .workout-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+        
+        .step-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .step-card.completed {
+            border-color: rgba(0, 255, 127, 0.3);
+            background: rgba(0, 255, 127, 0.05);
+        }
+        
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 15px;
+        }
+        
+        .step-icon {
+            font-size: 2rem;
+            filter: drop-shadow(0 0 8px rgba(255,255,255,0.2));
+        }
+        
+        .step-title h3 {
+            font-size: 1.3rem;
+            color: #fff;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+        
+        .step-title p {
+            color: #777;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        
+        .workout-list {
+            list-style: none;
+            flex-grow: 1;
+        }
+        
+        .workout-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            color: #ccc;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: color 0.2s;
+        }
+        
+        .workout-list li:hover {
+            color: #fff;
+        }
+        
+        .workout-list li.done {
+            color: #00ff7f;
+            text-decoration: line-through;
+            opacity: 0.7;
+        }
+        
+        .exercise-number {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 28px;
+            height: 28px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border-radius: 6px;
+            margin-right: 15px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+        
+        .workout-list li.done .exercise-number {
+            background: #00ff7f;
+            color: #000;
+            border-color: #00ff7f;
+        }
+
+        .check-status {
+            margin-left: auto;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .workout-list li.done .check-status {
+            opacity: 1;
+            color: #00ff7f;
+        }
+
+        .round-complete-badge {
+            margin-top: 20px;
+            padding: 10px;
+            text-align: center;
+            background: rgba(0, 255, 127, 0.1);
+            color: #00ff7f;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .step-card.completed .round-complete-badge {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* Instructions */
+        .instructions {
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .instructions h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .instructions p {
+            line-height: 1.8;
+            margin-bottom: 20px;
+            color: #999;
+        }
+        
+        .highlight {
+            color: #fff;
+            font-weight: 600;
+        }
+        
+        .bat-divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.2), transparent);
+            margin: 40px 0;
+        }
+        
+        .batman-quote {
+            font-style: italic;
+            text-align: right;
+            padding: 10px 20px;
+            border-right: 2px solid #fff;
+            color: #888;
+            font-size: 0.95rem;
+            max-width: 400px;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            color: #555;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .gotham-credits {
+            margin-top: 10px;
+            color: #333;
+        }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; text-align: center; gap: 20px; }
+            .batman-quote { border-right: none; border-top: 1px solid #333; text-align: center; padding: 20px; }
+            .hero h2 { font-size: 1.8rem; }
+            .hero { padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div id="bats-container"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-mask"></i>
+                <h1>BATMAN <span class="bat-symbol">WORKOUT</span></h1>
+            </div>
+            <div class="batman-quote">
+                "It's not who I am underneath, but what I do that defines me."
+            </div>
+        </header>
+        
+        <section class="hero">
+            <h2>GOTHAM TRAINING PROTOCOL</h2>
+            <p>Master the physical requirements of the Dark Knight. This high-intensity bodyweight program is designed to forge elite strength, explosive power, and tactical endurance. Click exercises to track your progress.</p>
+        </section>
+        
+        <div class="bat-divider"></div>
+        
+        <div class="workout-steps">
+            <!-- Step 1 -->
+            <div class="step-card" id="card-1">
+                <div class="step-header">
+                    <div class="step-icon">🧱</div>
+                    <div class="step-title">
+                        <h3>ROUND 1</h3>
+                        <p>TACTICAL STRENGTH</p>
+                    </div>
+                </div>
+                <ul class="workout-list">
+                    <li onclick="toggleExercise(this)"><span class="exercise-number">1</span> Push-ups <i class="fas fa-check-circle check-status"></i></li>
+                    <li onclick="toggleExercise(this)"><span class="exercise-number">2</span> Plank Shoulder Taps <i class="fas fa-check-circle check-status"></i></li>
+                    <li onclick="toggleExercise(this)"><span class="exercise-number">3</span> Dead Bug <i class="fas fa-check-circle check-status"></i></li>
+                    <li onclick="toggleExercise(this)"><span class="exercise-number">4</span> Slow Mountain Climbers <i class="fas fa-check-circle check-status"></i></li>
+                </ul>
+                <div class="round-complete-badge"><i class="fas fa-trophy"></i> Round Complete</div>
+            </div>
+            
+            <!-- Step 2 -->
+            <div class="step-card" id="card-2">
+                <div class="step-header">
+                    <div class="step-icon">🦵</div>
+                    <div class="step-title">
+                        <h3>ROUND 2</h3>
+                        <p>BASE FOUNDATION</p>
+                    </div>
+                </div>
+                <ul class="workout-list">
+                    <li onclick="toggleExercise(this)"><span class="exercise-number">1</span> Bodyweight Squats <i class="fas fa-check-circle check-status"></i></li>
+                    <li onclick="toggleExercise(this)"><span class="exercise-number">2</span> Reverse Lunges <i class="fas fa-check-circle check-status"></i></li>
+                    <li onclick="toggleExercise(this)"><span class="exercise-number">3</span> Glute Bridges <i class="fas fa-check-circle check-status"></i></li>
+                    <li onclick="toggleExercise(this)"><span class="exercise-number">4</span> Squat Hold <i class="fas fa-check-circle check-status"></i></li>
+                </ul>
+                <div class="round-complete-badge"><i class="fas fa-trophy"></i> Round Complete</div>
+            </div>
+            
+            <!-- Step 3 -->
+            <div class="step-card" id="card-3">
+                <div class="step-header">
+                    <div class="step-icon">🧠</div>
+                    <div class="step-title">
+                        <h3>ROUND 3</h3>
+                        <p>CORE STABILITY</p>
+                    </div>
+                </div>
+                <ul class="workout-list">
+                    <li onclick="toggleExercise(this)"><span class="exercise-number">1</span> Pike Push-ups <i class="fas fa-check-circle check-status"></i></li>
+                    <li onclick="toggleExercise(this)"><span class="exercise-number">2</span> Forearm Plank <i class="fas fa-check-circle check-status"></i></li>
+                    <li onclick="toggleExercise(this)"><span class="exercise-number">3</span> Leg Raises <i class="fas fa-check-circle check-status"></i></li>
+                    <li onclick="toggleExercise(this)"><span class="exercise-number">4</span> Side Plank <i class="fas fa-check-circle check-status"></i></li>
+                </ul>
+                <div class="round-complete-badge"><i class="fas fa-trophy"></i> Round Complete</div>
+            </div>
+            
+            <!-- Step 4 -->
+            <div class="step-card" id="card-4">
+                <div class="step-header">
+                    <div class="step-icon">🧨</div>
+                    <div class="step-title">
+                        <h3>ROUND 4</h3>
+                        <p>CONDITIONING</p>
+                    </div>
+                </div>
+                <ul class="workout-list">
+                    <li onclick="toggleExercise(this)"><span class="exercise-number">1</span> Burpees <i class="fas fa-check-circle check-status"></i></li>
+                    <li onclick="toggleExercise(this)"><span class="exercise-number">2</span> Push-ups <i class="fas fa-check-circle check-status"></i></li>
+                    <li onclick="toggleExercise(this)"><span class="exercise-number">3</span> Jump Squats <i class="fas fa-check-circle check-status"></i></li>
+                    <li onclick="toggleExercise(this)"><span class="exercise-number">4</span> Fast Climbers <i class="fas fa-check-circle check-status"></i></li>
+                </ul>
+                <div class="round-complete-badge"><i class="fas fa-trophy"></i> Round Complete</div>
+            </div>
+        </div>
+        
+        <section class="instructions">
+            <h3><i class="fas fa-terminal"></i> OPERATING PROCEDURES</h3>
+            <p>1. Perform each exercise for <span class="highlight">45 seconds</span> of maximum effort.</p>
+            <p>2. Take a <span class="highlight">15 second</span> tactical reset between movements.</p>
+            <p>3. Rest for <span class="highlight">60 seconds</span> after completing a full round.</p>
+            <p>4. <span class="highlight">Beginners:</span> Aim for 2 complete cycles. <span class="highlight">Advanced:</span> 4-5 cycles.</p>
+            <p style="margin-top: 30px; border-top: 1px solid #333; padding-top: 20px;">
+                <span class="highlight">"Why do we fall? So we can learn to pick ourselves up."</span> — Alfred Pennyworth
+            </p>
+        </section>
+        
+        <footer>
+            <p>BATMAN WORKOUT &copy; 2023 // WAYNE ENTERPRISES // CLASSIFIED</p>
+            <p class="gotham-credits">Consult a physician before engaging in high-intensity training. Gotham General Hospital is not liable for injury.</p>
+        </footer>
+    </div>
+
+    <script>
+        function createBats() {
+            const batsContainer = document.getElementById('bats-container');
+            const numberOfBats = 20;
+            batsContainer.innerHTML = '';
+            
+            for (let i = 0; i < numberOfBats; i++) {
+                const bat = document.createElement('div');
+                bat.classList.add('bat');
+                
+                const startX = Math.random() * 100;
+                const startY = Math.random() * 100;
+                const size = 20 + Math.random() * 30;
+                const duration = 15 + Math.random() * 25;
+                const delay = Math.random() * -20; 
+                
+                bat.style.left = `${startX}vw`;
+                bat.style.top = `${startY}vh`;
+                bat.style.width = `${size}px`;
+                bat.style.height = `${size}px`;
+                bat.style.animationDuration = `${duration}s`;
+                bat.style.animationDelay = `${delay}s`;
+                bat.style.opacity = 0.2 + Math.random() * 0.3;
+                bat.style.transform = `rotate(${Math.random() * 360}deg)`;
+                
+                batsContainer.appendChild(bat);
+            }
+        }
+        
+        window.addEventListener('load', createBats);
+        setInterval(createBats, 40000);
+
+        function toggleExercise(element) {
+            element.classList.toggle('done');
+            checkRoundStatus(element.closest('.step-card'));
+        }
+
+        function checkRoundStatus(card) {
+            const total = card.querySelectorAll('.workout-list li').length;
+            const completed = card.querySelectorAll('.workout-list li.done').length;
+            
+            if (total === completed) {
+                card.classList.add('completed');
+            } else {
+                card.classList.remove('completed');
+            }
+        }
+    </script>
+</body>
+</html>
